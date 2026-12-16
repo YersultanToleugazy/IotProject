@@ -1,0 +1,65 @@
+{
+ "naive": {
+  "transitions_mean": 15.8,
+  "transitions_sd": 3.026549190084311,
+  "latency_mean": 11.762500000000102,
+  "latency_p95": 15.200000000000273,
+  "latency_max": 15.200000000000273,
+  "wet_exposed_mean": 47.050000000000004,
+  "false_closed_mean": 130.34500000000003,
+  "missed": 0,
+  "events": 160
+ },
+ "hysteresis": {
+  "transitions_mean": 8.0,
+  "transitions_sd": 0.0,
+  "latency_mean": 16.762500000000102,
+  "latency_p95": 20.200000000000273,
+  "latency_max": 20.200000000000273,
+  "wet_exposed_mean": 67.05,
+  "false_closed_mean": 547.5,
+  "missed": 0,
+  "events": 160
+ },
+ "armed": {
+  "transitions_mean": 14.3,
+  "transitions_sd": 2.6570660511172846,
+  "latency_mean": 7.442500000000102,
+  "latency_p95": 10.200000000000273,
+  "latency_max": 10.200000000000273,
+  "wet_exposed_mean": 29.770000000000003,
+  "false_closed_mean": 742.085,
+  "missed": 0,
+  "events": 160
+ },
+ "outage": {
+  "edge_no_outage": {
+   "latency_mean": 16.762500000000102,
+   "missed": 0,
+   "events": 160,
+   "wet_exposed_mean": 67.05,
+   "delivered_pct": 100.0,
+   "lost_msgs_mean": 0.0
+  },
+  "edge_outage": {
+   "latency_mean": 16.762500000000102,
+   "missed": 0,
+   "events": 160,
+   "wet_exposed_mean": 67.05,
+   "delivered_pct": 94.44444444444444,
+   "lost_msgs_mean": 80.0
+  },
+  "cloud_outage": {
+   "latency_mean": 17.366666666666713,
+   "missed": 40,
+   "events": 160,
+   "wet_exposed_mean": 652.1,
+   "delivered_pct": 94.44444444444444,
+   "lost_msgs_mean": 80.0
+  },
+  "outage_window_s": [
+   2200.0,
+   3100.0
+  ]
+ }
+}

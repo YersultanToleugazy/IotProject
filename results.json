@@ -1,0 +1,560 @@
+{
+ "n_raw_rows": 145460,
+ "n_cols": 23,
+ "n_stations": 49,
+ "date_min": "2007-11-01",
+ "date_max": "2017-06-25",
+ "duplicates_date_location": 0,
+ "missing_target": 3267,
+ "missing_pct": {
+  "Sunshine": 48.0,
+  "Evaporation": 43.2,
+  "Cloud3pm": 40.8,
+  "Cloud9am": 38.4,
+  "Pressure9am": 10.4,
+  "Pressure3pm": 10.3,
+  "WindDir9am": 7.3,
+  "WindGustDir": 7.1,
+  "WindGustSpeed": 7.1,
+  "Humidity3pm": 3.1,
+  "WindDir3pm": 2.9,
+  "Temp3pm": 2.5,
+  "RainTomorrow": 2.2,
+  "Rainfall": 2.2,
+  "RainToday": 2.2,
+  "WindSpeed3pm": 2.1,
+  "Humidity9am": 1.8,
+  "WindSpeed9am": 1.2,
+  "Temp9am": 1.2,
+  "MinTemp": 1.0,
+  "MaxTemp": 0.9,
+  "Date": 0.0,
+  "Location": 0.0
+ },
+ "out_of_range": {
+  "Humidity9am": 0,
+  "Humidity3pm": 0,
+  "Pressure9am": 0,
+  "Pressure3pm": 0,
+  "Temp9am": 0,
+  "Temp3pm": 0,
+  "MinTemp": 0,
+  "MaxTemp": 0,
+  "WindSpeed9am": 0,
+  "WindSpeed3pm": 0,
+  "WindGustSpeed": 0,
+  "Rainfall": 0
+ },
+ "n_labeled": 142193,
+ "pos_rate_all": 22.4,
+ "features": [
+  "MinTemp",
+  "MaxTemp",
+  "Temp9am",
+  "Temp3pm",
+  "Humidity9am",
+  "Humidity3pm",
+  "Pressure9am",
+  "Pressure3pm",
+  "WindSpeed9am",
+  "WindSpeed3pm",
+  "WindGustSpeed",
+  "Rainfall_log",
+  "dPressure",
+  "dHumidity",
+  "dTemp",
+  "TempRange",
+  "month_sin",
+  "month_cos"
+ ],
+ "dropped": {
+  "Evaporation": 43.2,
+  "Sunshine": 48.0,
+  "Cloud9am": 38.4,
+  "Cloud3pm": 40.8
+ },
+ "split": {
+  "train": {
+   "n": 98988,
+   "pos_pct": 22.5,
+   "from": "2007-11-01",
+   "to": "2014-12-31"
+  },
+  "val": {
+   "n": 17231,
+   "pos_pct": 21.2,
+   "from": "2015-01-01",
+   "to": "2015-12-31"
+  },
+  "test": {
+   "n": 25974,
+   "pos_pct": 22.9,
+   "from": "2016-01-01",
+   "to": "2017-06-25"
+  }
+ },
+ "tuning": {
+  "LogReg": [
+   {
+    "params": {
+     "C": 0.1
+    },
+    "val_f1": 0.6094
+   },
+   {
+    "params": {
+     "C": 1
+    },
+    "val_f1": 0.6095
+   },
+   {
+    "params": {
+     "C": 10
+    },
+    "val_f1": 0.6095
+   }
+  ],
+  "RandomForest": [
+   {
+    "params": {
+     "max_depth": 8,
+     "min_samples_leaf": 20
+    },
+    "val_f1": 0.6105
+   },
+   {
+    "params": {
+     "max_depth": 12,
+     "min_samples_leaf": 20
+    },
+    "val_f1": 0.6234
+   },
+   {
+    "params": {
+     "max_depth": 16,
+     "min_samples_leaf": 10
+    },
+    "val_f1": 0.6262
+   }
+  ],
+  "HistGB": [
+   {
+    "params": {
+     "learning_rate": 0.05,
+     "max_leaf_nodes": 15
+    },
+    "val_f1": 0.6266
+   },
+   {
+    "params": {
+     "learning_rate": 0.05,
+     "max_leaf_nodes": 31
+    },
+    "val_f1": 0.6295
+   },
+   {
+    "params": {
+     "learning_rate": 0.1,
+     "max_leaf_nodes": 15
+    },
+    "val_f1": 0.6264
+   },
+   {
+    "params": {
+     "learning_rate": 0.1,
+     "max_leaf_nodes": 31
+    },
+    "val_f1": 0.6344
+   }
+  ]
+ },
+ "test": {
+  "LogReg": {
+   "accuracy": 0.7777,
+   "precision": 0.5099,
+   "recall": 0.7467,
+   "f1": 0.606,
+   "roc_auc": 0.8469,
+   "cm": [
+    [
+     15761,
+     4267
+    ],
+    [
+     1506,
+     4440
+    ]
+   ]
+  },
+  "RandomForest": {
+   "accuracy": 0.8181,
+   "precision": 0.5873,
+   "recall": 0.6907,
+   "f1": 0.6348,
+   "roc_auc": 0.8638,
+   "cm": [
+    [
+     17142,
+     2886
+    ],
+    [
+     1839,
+     4107
+    ]
+   ]
+  },
+  "HistGB": {
+   "accuracy": 0.7915,
+   "precision": 0.5308,
+   "recall": 0.7698,
+   "f1": 0.6283,
+   "roc_auc": 0.8668,
+   "cm": [
+    [
+     15982,
+     4046
+    ],
+    [
+     1369,
+     4577
+    ]
+   ]
+  },
+  "Baseline: always No": {
+   "accuracy": 0.7711,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "cm": [
+    [
+     20028,
+     0
+    ],
+    [
+     5946,
+     0
+    ]
+   ]
+  },
+  "Baseline: persistence": {
+   "accuracy": 0.7482,
+   "precision": 0.4494,
+   "recall": 0.4433,
+   "f1": 0.4464,
+   "cm": [
+    [
+     16799,
+     3229
+    ],
+    [
+     3310,
+     2636
+    ]
+   ]
+  }
+ },
+ "best_params": {
+  "LogReg": {
+   "C": 1
+  },
+  "RandomForest": {
+   "max_depth": 16,
+   "min_samples_leaf": 10
+  },
+  "HistGB": {
+   "learning_rate": 0.1,
+   "max_leaf_nodes": 31
+  }
+ },
+ "best_model": "RandomForest",
+ "policies": {
+  "Default (0.50)": {
+   "accuracy": 0.8181,
+   "precision": 0.5873,
+   "recall": 0.6907,
+   "f1": 0.6348,
+   "roc_auc": 0.8638,
+   "threshold": 0.5,
+   "cm": [
+    [
+     17142,
+     2886
+    ],
+    [
+     1839,
+     4107
+    ]
+   ]
+  },
+  "F1-optimal on validation": {
+   "accuracy": 0.8102,
+   "precision": 0.5682,
+   "recall": 0.7116,
+   "f1": 0.6319,
+   "roc_auc": 0.8638,
+   "threshold": 0.479,
+   "cm": [
+    [
+     16813,
+     3215
+    ],
+    [
+     1715,
+     4231
+    ]
+   ]
+  },
+  "High-recall (val recall >= 0.80)": {
+   "accuracy": 0.7345,
+   "precision": 0.4567,
+   "recall": 0.8433,
+   "f1": 0.5925,
+   "roc_auc": 0.8638,
+   "threshold": 0.339,
+   "cm": [
+    [
+     14064,
+     5964
+    ],
+    [
+     932,
+     5014
+    ]
+   ]
+  }
+ },
+ "err_total": {
+  "FN": 1839,
+  "FP": 2886,
+  "n": 25974
+ },
+ "err_month": {
+  "1": {
+   "n": 2943.0,
+   "fn_rate": 0.35,
+   "fp_rate": 0.134
+  },
+  "2": {
+   "n": 2714.0,
+   "fn_rate": 0.338,
+   "fp_rate": 0.116
+  },
+  "3": {
+   "n": 2945.0,
+   "fn_rate": 0.318,
+   "fp_rate": 0.143
+  },
+  "4": {
+   "n": 2885.0,
+   "fn_rate": 0.367,
+   "fp_rate": 0.092
+  },
+  "5": {
+   "n": 3007.0,
+   "fn_rate": 0.293,
+   "fp_rate": 0.161
+  },
+  "6": {
+   "n": 2660.0,
+   "fn_rate": 0.239,
+   "fp_rate": 0.18
+  },
+  "7": {
+   "n": 1511.0,
+   "fn_rate": 0.21,
+   "fp_rate": 0.227
+  },
+  "8": {
+   "n": 1515.0,
+   "fn_rate": 0.273,
+   "fp_rate": 0.128
+  },
+  "9": {
+   "n": 1444.0,
+   "fn_rate": 0.276,
+   "fp_rate": 0.257
+  },
+  "10": {
+   "n": 1499.0,
+   "fn_rate": 0.307,
+   "fp_rate": 0.116
+  },
+  "11": {
+   "n": 1434.0,
+   "fn_rate": 0.401,
+   "fp_rate": 0.131
+  },
+  "12": {
+   "n": 1417.0,
+   "fn_rate": 0.442,
+   "fp_rate": 0.117
+  }
+ },
+ "err_hum": {
+  "<=30%": {
+   "n": 4191.0,
+   "rain_pct": 6.2,
+   "fn": 230.0,
+   "fp": 42.0
+  },
+  "31-50%": {
+   "n": 7001.0,
+   "rain_pct": 9.8,
+   "fn": 523.0,
+   "fp": 173.0
+  },
+  "51-70%": {
+   "n": 8464.0,
+   "rain_pct": 21.9,
+   "fn": 813.0,
+   "fp": 1214.0
+  },
+  ">70%": {
+   "n": 4562.0,
+   "rain_pct": 59.7,
+   "fn": 125.0,
+   "fp": 1241.0
+  }
+ },
+ "err_loc_worst": {
+  "Woomera": {
+   "pos": 41,
+   "recall": 0.439
+  },
+  "Brisbane": {
+   "pos": 107,
+   "recall": 0.449
+  },
+  "SalmonGums": {
+   "pos": 93,
+   "recall": 0.473
+  },
+  "PerthAirport": {
+   "pos": 103,
+   "recall": 0.524
+  },
+  "Newcastle": {
+   "pos": 127,
+   "recall": 0.528
+  }
+ },
+ "err_loc_best": {
+  "Darwin": {
+   "pos": 167,
+   "recall": 0.838
+  },
+  "NorahHead": {
+   "pos": 149,
+   "recall": 0.839
+  },
+  "Walpole": {
+   "pos": 193,
+   "recall": 0.865
+  }
+ },
+ "fn_profile": {
+  "median_hum3pm_fn": 53.0,
+  "median_hum3pm_tp": 78.0,
+  "pct_fn_dry_today": 86.1,
+  "median_prob_fn": 0.336
+ },
+ "perm_importance": {
+  "Humidity3pm": 0.1163,
+  "WindGustSpeed": 0.0331,
+  "Pressure3pm": 0.0227,
+  "Rainfall_log": 0.013,
+  "Humidity9am": 0.0122,
+  "dPressure": 0.0108,
+  "TempRange": 0.0067,
+  "Pressure9am": 0.006,
+  "Temp9am": 0.0046,
+  "MaxTemp": 0.0043,
+  "month_cos": 0.0032,
+  "Temp3pm": 0.0022,
+  "WindSpeed3pm": 0.002,
+  "dHumidity": 0.0018,
+  "MinTemp": 0.0017,
+  "dTemp": 0.001,
+  "WindSpeed9am": 0.0007,
+  "month_sin": 0.0003
+ },
+ "corr_target": {
+  "Humidity3pm": 0.446,
+  "Rainfall_log": 0.344,
+  "TempRange": -0.338,
+  "dTemp": -0.328,
+  "dHumidity": 0.268,
+  "Humidity9am": 0.257,
+  "Pressure9am": -0.246,
+  "WindGustSpeed": 0.234,
+  "Pressure3pm": -0.226,
+  "Temp3pm": -0.192,
+  "MaxTemp": -0.159,
+  "WindSpeed9am": 0.091,
+  "WindSpeed3pm": 0.088,
+  "MinTemp": 0.084,
+  "dPressure": 0.08,
+  "month_cos": -0.046,
+  "Temp9am": -0.026,
+  "month_sin": -0.019
+ },
+ "corr_high_pairs": [
+  [
+   "MaxTemp",
+   "Temp3pm",
+   0.98
+  ],
+  [
+   "Pressure9am",
+   "Pressure3pm",
+   0.96
+  ],
+  [
+   "MinTemp",
+   "Temp9am",
+   0.9
+  ],
+  [
+   "MaxTemp",
+   "Temp9am",
+   0.89
+  ],
+  [
+   "Temp9am",
+   "Temp3pm",
+   0.86
+  ],
+  [
+   "dTemp",
+   "TempRange",
+   0.77
+  ]
+ ],
+ "tiers": {
+  "0.34": {
+   "flagged_pct": 42.2,
+   "precision": 0.457,
+   "recall": 0.842
+  },
+  "0.5": {
+   "flagged_pct": 26.9,
+   "precision": 0.587,
+   "recall": 0.691
+  },
+  "0.6": {
+   "flagged_pct": 20.3,
+   "precision": 0.666,
+   "recall": 0.591
+  },
+  "0.7": {
+   "flagged_pct": 14.8,
+   "precision": 0.744,
+   "recall": 0.48
+  },
+  "0.8": {
+   "flagged_pct": 9.9,
+   "precision": 0.82,
+   "recall": 0.355
+  }
+ }
+}
